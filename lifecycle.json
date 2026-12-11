@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "caducidad-temporales-7-dias",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "temporales/"
+      },
+      "Expiration": {
+        "Days": 7
+      }
+    }
+  ]
+}
