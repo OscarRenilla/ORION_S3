@@ -13,6 +13,19 @@ services:
       RUSTFS_CONSOLE_ADDRESS: ":9001"
     volumes:
       - s3-data:/data
+  replica:
+    image: rustfs/rustfs:latest
+    ports:
+      - "127.0.0.1:9002:9000"
+      - "127.0.0.1:9003:9001"
+    environment:
+      RUSTFS_ACCESS_KEY: replicaadmin
+      RUSTFS_SECRET_KEY: replicaclave123
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+    volumes:
+      - replica-data:/data
   aws:
     image: ${AWS_CLI_IMAGE}
     profiles: [herramientas]
@@ -31,3 +44,4 @@ services:
       - ./configuracion/aws-config:/config/aws-config:ro
 volumes:
   s3-data:
+  replica-data:
